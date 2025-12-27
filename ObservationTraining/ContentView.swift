@@ -7,18 +7,36 @@
 
 import SwiftUI
 
-struct ContentView: View {
+struct OperationButtonLabel: View {
+    let systemName: String
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        Image(systemName: systemName)
+            .resizable()
+            .scaledToFit()
+            .frame(width: 35, height: 35)
+            .foregroundStyle(.white)
+            .padding(15)
+            .background(Color.green)
+            .clipShape(RoundedRectangle(cornerRadius: 10))
+    }
+}
+
+struct ContentView: View {
+    @Environment(CounterModel.self) var counterVM
+    var body: some View {
+        VStack(spacing: 50) {
+            Text("Count: \(counterVM.getCount())")
+                .font(.largeTitle)
+                .fontWeight(.ultraLight)
+            
+            CounterButtonsSubView(countVM: counterVM)
+                
         }
-        .padding()
     }
 }
 
 #Preview {
     ContentView()
+        .environment(CounterModel())
+    
 }
